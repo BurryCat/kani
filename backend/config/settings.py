@@ -86,10 +86,14 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'pcic',
-        'USER': 'postgres',
-        'PASSWORD': 'c4rlm4r1',
+        'USER': 'app_migrator',
+        'PASSWORD': 'pcic2025',
         'HOST': 'localhost',
         'PORT': '5432',
+        'OPTIONS': {
+            'options': '-c search_path=pcic',
+            'sslmode': 'disable',
+        }
     }
 }
 
