@@ -100,7 +100,6 @@ class UserManager(BaseUserManager):
             firstName=firstName,
             lastName=lastName,
             cellphoneNumber=cellphoneNumber,
-            is_farmer=False,
             password=password,
             **extra_fields
         )

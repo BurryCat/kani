@@ -70,7 +70,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         """Validate conditional requirements based on user type"""
         super().clean()
         
-        if self.is_farmer:
+        if self.is_farmer and self.pk:
             # Farmers must have these fields
             required_farmer_fields = {
                 'date_of_birth': 'Date of birth is required for farmers',

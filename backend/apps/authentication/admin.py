@@ -8,6 +8,7 @@ class UserAdmin(BaseUserAdmin):
     list_filter = ['is_farmer', 'is_admin', 'gender', 'civilStatus', 'is_active']
     search_fields = ['firstName', 'lastName', 'rsbsa_id', 'username', 'cellphoneNumber']
     
+    readonly_fields = ['date_joined', 'last_login']
     def get_fieldsets(self, request, obj=None):
         if not obj:
             # Creating new user
@@ -16,13 +17,13 @@ class UserAdmin(BaseUserAdmin):
         if obj.is_farmer:
             # Farmer user fieldsets
             return (
-                (None, {'fields': ('username', 'password')}),
+                (None, {'fields': ( 'rsbsa_id', 'password')}),
                 ('Personal info', {
                     'fields': ('firstName', 'middleName', 'lastName', 'cellphoneNumber',
                               'gender', 'date_of_birth', 'age', 'pwd')
                 }),
                 ('Family & Status', {
-                    'fields': ('civilStatus', 'spouseName', 'rsbsa_id')
+                    'fields': ('civilStatus', 'spouseName')
                 }),
                 ('Location & Position', {
                     'fields': ('address', 'position')
@@ -57,7 +58,7 @@ class UserAdmin(BaseUserAdmin):
     add_fieldsets = (
         (None, {
             'classes': ('wide',),
-            'fields': ('firstName', 'lastName', 'cellphoneNumber', 'is_farmer', 'password1', 'password2'),
+            'fields': ('firstName', 'lastName','cellphoneNumber', 'is_farmer', 'password1', 'password2'),
         }),
     )
     
