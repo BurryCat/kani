@@ -29,6 +29,10 @@ LOCAL_APPS = [
     'apps.authentication',
     'apps.addresses',
     'apps.positions',
+    'apps.farms',
+    'apps.applications',
+    'apps.insurance',
+    'apps.boundary',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
