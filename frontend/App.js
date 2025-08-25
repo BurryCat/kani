@@ -1,21 +1,116 @@
 import React, { useState } from "react";
 import { Provider as PaperProvider } from "react-native-paper";
-import SplashScreen from "./src/screens/SplashScreen";
-import LoginScreen from "./src/screens/LoginScreen";
-import RegisterScreen from "./src/screens/RegisterScreen";
-import ChangePasswordModal from "./src/components/ChangePasswordModal";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
+// Import all screens from one place
+import {
+  SplashScreen,
+  LoginScreen,
+  RegisterScreen,
+  DashboardScreen,
+  InsuranceStep1,
+  InsuranceStep2,
+  InsuranceStep3,
+  InsuranceStep4,
+  StatusScreen,
+  StatusOnHoldScreen,
+  StatusApprovedScreen,
+  StatusDeniedScreen,
+  SettingsScreen,
+} from "./src/screens";
+
+// Import components
+import { ChangePasswordModal } from "./src/components";
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState("splash");
   const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [selectedApplication, setSelectedApplication] = useState(null);
 
   const navigateToLogin = () => setCurrentScreen("login");
   const navigateToRegister = () => setCurrentScreen("register");
-  const navigateToHome = () => setCurrentScreen("home");
+  const navigateToDashboard = () => setCurrentScreen("dashboard");
   const showChangePasswordModal = () => setShowPasswordModal(true);
   const hideChangePasswordModal = () => {
     setShowPasswordModal(false);
-    navigateToHome();
+    navigateToDashboard();
+  };
+  const navigateToInsuranceStep1 = () => setCurrentScreen("insuranceStep1");
+  const navigateToInsuranceStep2 = () => setCurrentScreen("insuranceStep2");
+  const navigateToInsuranceStep3 = () => setCurrentScreen("insuranceStep3");
+  const navigateToInsuranceStep4 = () => setCurrentScreen("insuranceStep4");
+  const navigateToStatus = () => setCurrentScreen("status");
+  const navigateToSettings = () => setCurrentScreen("settings"); // Add this function
+
+  // New navigation functions for status screens
+  const navigateToStatusOnHold = (application) => {
+    setSelectedApplication(application);
+    setCurrentScreen("statusOnHold");
+  };
+
+  const navigateToStatusApproved = (application) => {
+    setSelectedApplication(application);
+    setCurrentScreen("statusApproved");
+  };
+
+  const navigateToStatusDenied = (application) => {
+    setSelectedApplication(application);
+    setCurrentScreen("statusDenied");
+  };
+
+  // Generic back to status function
+  const navigateBackToStatus = () => {
+    setSelectedApplication(null);
+    setCurrentScreen("status");
+  };
+
+  // Settings navigation functions
+  const handleLogout = () => {
+    // Add logout logic here (clear user data, etc.)
+    console.log("Logging out...");
+    setCurrentScreen("login");
+  };
+
+  // Placeholder functions for settings options - you can implement these later
+  const navigateToAccount = () => {
+    console.log("Navigate to Account");
+    // setCurrentScreen("account"); // Implement when you create AccountScreen
+  };
+
+  const navigateToNotifications = () => {
+    console.log("Navigate to Notifications");
+    // setCurrentScreen("notifications"); // Implement when you create NotificationsScreen
+  };
+
+  const navigateToLanguage = () => {
+    console.log("Navigate to Language");
+    // setCurrentScreen("language"); // Implement when you create LanguageScreen
+  };
+
+  const navigateToTerms = () => {
+    console.log("Navigate to Terms");
+    // setCurrentScreen("terms"); // Implement when you create TermsScreen
+  };
+
+  const navigateToPrivacy = () => {
+    console.log("Navigate to Privacy");
+    // setCurrentScreen("privacy"); // Implement when you create PrivacyScreen
+  };
+
+  const navigateToAbout = () => {
+    console.log("Navigate to About");
+    // setCurrentScreen("about"); // Implement when you create AboutScreen
+  };
+
+  // Handle form submission
+  const handleInsuranceSubmit = (finalData) => {
+    console.log("Insurance Application Submitted:", finalData);
+    // You can add logic here to:
+    // - Send data to your backend API
+    // - Show a success message
+    // - Navigate to a confirmation screen
+    // For now, navigate back to dashboard
+    navigateToDashboard();
   };
 
   const renderScreen = () => {
@@ -26,30 +121,113 @@ export default function App() {
         return (
           <LoginScreen
             onNavigateToRegister={navigateToRegister}
-            onLogin={navigateToHome}
+            onLogin={navigateToDashboard}
           />
         );
       case "register":
         return (
           <RegisterScreen
             onNavigateToLogin={navigateToLogin}
-            onRegister={showChangePasswordModal} // Show password modal after registration
+            onRegister={showChangePasswordModal}
           />
         );
-      case "home":
-        return <HomeScreen />;
+      case "dashboard":
+        return (
+          <DashboardScreen
+            onNavigateToInsurance={navigateToInsuranceStep1}
+            onNavigateToStatus={navigateToStatus}
+            onNavigateToSettings={navigateToSettings} // Add this prop
+          />
+        );
+      case "insuranceStep1":
+        return (
+          <InsuranceStep1
+            onBack={navigateToDashboard}
+            onContinue={navigateToInsuranceStep2}
+          />
+        );
+      case "insuranceStep2":
+        return (
+          <InsuranceStep2
+            onBack={navigateToInsuranceStep1}
+            onContinue={navigateToInsuranceStep3}
+          />
+        );
+      case "insuranceStep3":
+        return (
+          <InsuranceStep3
+            onBack={navigateToInsuranceStep2}
+            onContinue={navigateToInsuranceStep4}
+          />
+        );
+      case "insuranceStep4":
+        return (
+          <InsuranceStep4
+            onBack={navigateToInsuranceStep3}
+            onSubmit={handleInsuranceSubmit}
+          />
+        );
+      case "status":
+        return (
+          <StatusScreen
+            onBack={navigateToDashboard}
+            onNavigateToOnHold={navigateToStatusOnHold}
+            onNavigateToApproved={navigateToStatusApproved}
+            onNavigateToDenied={navigateToStatusDenied}
+            onNavigateToDashboard={navigateToDashboard} // Add this prop
+            onNavigateToSettings={navigateToSettings} // Add this prop
+          />
+        );
+      case "settings":
+        return (
+          <SettingsScreen
+            onBack={navigateToDashboard}
+            onNavigateToAccount={navigateToAccount}
+            onNavigateToNotifications={navigateToNotifications}
+            onNavigateToLanguage={navigateToLanguage}
+            onNavigateToTerms={navigateToTerms}
+            onNavigateToPrivacy={navigateToPrivacy}
+            onNavigateToAbout={navigateToAbout}
+            onLogout={handleLogout}
+            onNavigateToDashboard={navigateToDashboard} // Add this for BottomNav
+            onNavigateToStatus={navigateToStatus} // Add this for BottomNav
+          />
+        );
+      case "statusOnHold":
+        return (
+          <StatusOnHoldScreen
+            onBack={navigateBackToStatus}
+            application={selectedApplication}
+          />
+        );
+      case "statusApproved":
+        return (
+          <StatusApprovedScreen
+            onBack={navigateBackToStatus}
+            application={selectedApplication}
+          />
+        );
+      case "statusDenied":
+        return (
+          <StatusDeniedScreen
+            onBack={navigateBackToStatus}
+            application={selectedApplication}
+          />
+        );
       default:
         return <SplashScreen onFinish={navigateToLogin} />;
     }
   };
 
   return (
-    <PaperProvider>
-      {renderScreen()}
-      <ChangePasswordModal
-        visible={showPasswordModal}
-        onPasswordChanged={hideChangePasswordModal}
-      />
-    </PaperProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <PaperProvider>
+        {renderScreen()}
+        <ChangePasswordModal
+          visible={showPasswordModal}
+          onPasswordChanged={hideChangePasswordModal}
+        />
+      </PaperProvider>
+    </GestureHandlerRootView>
   );
 }
