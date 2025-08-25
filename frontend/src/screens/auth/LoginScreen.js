@@ -10,9 +10,10 @@ import {
 } from "react-native";
 import { TextInput } from "react-native-paper";
 import { StatusBar } from "expo-status-bar";
-import Button from "../components/Button";
-import AppName from "../components/AppName";
-import CustomInput from "../components/CustomInput";
+import { Button } from "../../components";
+import { AppName } from "../../components";
+import { CustomInput } from "../../components";
+import { images } from "../../../assets";
 
 const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
   const [rsbsaId, setRsbsaId] = useState("");
@@ -22,7 +23,7 @@ const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
   const handleLogin = () => {
     // Add your login logic here
     console.log("Login attempt:", { rsbsaId, password });
-    // For now, just call the onLogin callback
+    // Call the onLogin callback to navigate to Dashboard
     if (onLogin) {
       onLogin();
     }
@@ -39,11 +40,7 @@ const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
 
       {/* Logo Section */}
       <View style={styles.logoContainer}>
-        <Image
-          source={require("../../assets/images/logo.png")}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <Image source={images.logo} style={styles.logo} resizeMode="contain" />
         <AppName />
       </View>
 
@@ -131,7 +128,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   loginButtonContent: {
-    paddingVertical: 8,
+    paddingVertical: 12,
   },
   loginButtonText: {
     fontSize: 18,

@@ -20,7 +20,7 @@ const SplashScreen = ({ onFinish }) => {
       {/* Logo Container */}
       <View style={styles.logoContainer}>
         <Image
-          source={require("../../assets/images/logo.png")} // Path from src/screens/ to assets/
+          source={require("../../../assets/images/logo.png")} // Path from src/screens/ to assets/
           style={styles.logo}
           resizeMode="contain"
         />

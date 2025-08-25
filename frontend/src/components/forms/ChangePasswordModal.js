@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   input: {
-    marginBottom: 8,
+    marginBottom: 20,
     backgroundColor: "white",
     color: "#000000",
   },

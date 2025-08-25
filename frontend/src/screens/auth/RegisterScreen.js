@@ -9,9 +9,10 @@ import {
 } from "react-native";
 import { TextInput } from "react-native-paper";
 import { StatusBar } from "expo-status-bar";
-import Button from "../components/Button";
-import AppName from "../components/AppName";
-import CustomInput from "../components/CustomInput";
+import { Button } from "../../components";
+import { AppName } from "../../components";
+import { CustomInput } from "../../components";
+import { images } from "../../../assets";
 
 const RegisterScreen = ({ onNavigateToLogin, onRegister }) => {
   // Add onRegister prop
@@ -34,11 +35,8 @@ const RegisterScreen = ({ onNavigateToLogin, onRegister }) => {
 
       {/* Logo Section */}
       <View style={styles.logoContainer}>
-        <Image
-          source={require("../../assets/images/logo.png")}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <Image source={images.logo} style={styles.logo} resizeMode="contain" />
+
         <AppName />
       </View>
 
