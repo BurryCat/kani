@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
 from django.core.exceptions import ValidationError
 from .managers import UserManager
+from datetime import date
 
 class User(AbstractBaseUser, PermissionsMixin):
     # Primary key
@@ -121,3 +122,4 @@ class User(AbstractBaseUser, PermissionsMixin):
         if self.is_farmer:
             return self.rsbsa_id
         return self.username
+    

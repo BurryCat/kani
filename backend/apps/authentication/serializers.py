@@ -81,11 +81,11 @@ class LoginSerializer(serializers.Serializer):
         if username and password:
             user = authenticate(username=username, password=password)
             if not user:
-                raise serializers.ValidationError('Invalid login credentials')
+                raise serializers.ValidationError('Invalid username or password')
             if not user.is_active:
                 raise serializers.ValidationError('User account is disabled')
             attrs['user'] = user
         else:
-            raise serializers.ValidationError('Must include username and password')
+            raise serializers.ValidationError('Both username and password are required')
         
         return attrs
