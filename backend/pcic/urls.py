@@ -8,6 +8,11 @@ urlpatterns = [
     path('api/auth/', include('apps.authentication.urls')),
     path('api/addresses/', include('apps.addresses.urls')),
     path('api/positions/', include('apps.positions.urls')),
+    path('api/farms/', include('apps.farms.urls')),
+    path('api/applications/', include('apps.applications.urls')),
+    path('api/insurance', include('apps.insurance.urls')),
+    path('api/boundary', include('apps.boundary.urls')),
+
 ]
 
 if settings.DEBUG:

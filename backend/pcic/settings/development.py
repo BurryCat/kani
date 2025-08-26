@@ -4,7 +4,6 @@ DEBUG = True
 
 # Development-specific settings
 DATABASES['default']['OPTIONS'] = {
-    'charset': 'utf8mb4',
 }
 
 # Email backend for development

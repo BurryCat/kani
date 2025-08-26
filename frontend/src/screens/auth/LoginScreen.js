@@ -6,9 +6,14 @@ import {
   TouchableOpacity,
   Image,
   Linking,
+  Alert,
 } from "react-native";
 import { TextInput } from "react-native-paper";
 import { StatusBar } from "expo-status-bar";
+import Button from "../components/Button";
+import AppName from "../components/AppName";
+import CustomInput from "../components/CustomInput";
+import { login, getUserProfile } from "../utility/authService"; // Correct import
 import { Button, AppName, CustomInput } from "../../components";
 import { images } from "../../../assets";
 import styles from "./LoginScreen.styles";
@@ -19,12 +24,21 @@ const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     // Add your login logic here
-    console.log("Login attempt:", { rsbsaId, password });
-    // Call the onLogin callback to navigate to Dashboard
-    if (onLogin) {
-      onLogin();
+    try {
+      console.log("Login attempt:", { rsbsaId, password });
+
+      // Call login function with rsbsaId as username
+      await login(rsbsaId, password);
+      const user = await getUserProfile();
+      Alert.alert("Login successful", `Welcome, ${user.full_name}!`); // Use full_name from serializer
+      // Navigate to Home screen
+      onLogin(); // Adjust based on your navigation structure
+    } catch (error) {
+      console.log("Login error:", error);
+      const errorMessage = error.message || "Login failed. Please try again.";
+      Alert.alert("Login Error", errorMessage);
     }
   };
 
