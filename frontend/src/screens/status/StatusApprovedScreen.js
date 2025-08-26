@@ -10,6 +10,8 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { Header, Button } from "../../components";
+import styles from "./StatusApprovedScreen.styles";
+import { colors } from "../../styles/theme";
 
 const StatusApprovedScreen = ({ onBack, application }) => {
   const handleRefresh = () => {
@@ -101,125 +103,5 @@ const StatusApprovedScreen = ({ onBack, application }) => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#ffffff",
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: 20,
-  },
-  section: {
-    marginTop: 24,
-    marginBottom: 32,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: "800",
-    color: "#4CAF50",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  statusBadge: {
-    backgroundColor: "#4CAF50",
-    borderRadius: 25,
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  statusText: {
-    color: "white",
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-  remarksContainer: {
-    backgroundColor: "white",
-    borderRadius: 12,
-    padding: 20,
-    minHeight: 400,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 3,
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
-  },
-  remarkItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 32,
-  },
-  bulletPoint: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: "#333",
-    marginTop: 8,
-    marginRight: 12,
-  },
-  remarkText: {
-    fontSize: 16,
-    color: "#333",
-    flex: 1,
-    lineHeight: 24,
-  },
-  contactMessage: {
-    fontSize: 16,
-    color: "#333",
-    textAlign: "center",
-    marginBottom: 24,
-    lineHeight: 22,
-  },
-  phoneNumber: {
-    fontSize: 24,
-    color: "#333",
-    textAlign: "center",
-    fontWeight: "600",
-    letterSpacing: 1,
-  },
-  bottomNav: {
-    flexDirection: "row",
-    backgroundColor: "white",
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    alignItems: "center",
-    justifyContent: "space-around",
-    borderTopWidth: 1,
-    borderTopColor: "#E0E0E0",
-    paddingTop: 20,
-    paddingBottom: 60,
-  },
-  navItem: {
-    alignItems: "center",
-    flex: 1,
-  },
-  navText: {
-    fontSize: 12,
-    color: "#999",
-    marginTop: 4,
-  },
-  menuButton: {
-    backgroundColor: "#4CAF50",
-    borderRadius: 25,
-    padding: 12,
-    alignItems: "center",
-    justifyContent: "center",
-    minWidth: 50,
-  },
-  menuText: {
-    fontSize: 10,
-    color: "white",
-    marginTop: 2,
-    fontWeight: "bold",
-  },
-});
 
 export default StatusApprovedScreen;
