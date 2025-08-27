@@ -20,9 +20,8 @@ export default StyleSheet.create({
   },
   appName: {
     fontSize: 40,
-    fontWeight: typography.weights.bold,
+    fontWeight: 800,
     color: "#019039", // Green color from the logo
-    letterSpacing: -1,
     top: -60,
   },
   taglineContainer: {

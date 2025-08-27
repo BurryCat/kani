@@ -10,7 +10,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { BottomNav } from "../../components";
-import styles from "./DashboardScreen.styles";
+import styles from "../../styles/dashboard/DashboardScreen.styles";
 import { colors } from "../../styles/theme";
 
 const DashboardScreen = ({

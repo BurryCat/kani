@@ -8,7 +8,6 @@ import { getUserProfile, logout } from "./src/utility/authService";
 import {
   SplashScreen,
   LoginScreen,
-  RegisterScreen,
   DashboardScreen,
   InsuranceStep1,
   InsuranceStep2,
@@ -19,6 +18,12 @@ import {
   StatusApprovedScreen,
   StatusDeniedScreen,
   SettingsScreen,
+  AccountScreen,
+  NotificationsScreen,
+  LanguageScreen,
+  TermsConditionsScreen,
+  PrivacyPolicyScreen,
+  AboutScreen,
 } from "./src/screens";
 
 // Import components
@@ -54,7 +59,6 @@ export default function App() {
   }, []);
 
   const navigateToLogin = () => setCurrentScreen("login");
-  const navigateToRegister = () => setCurrentScreen("register");
   const navigateToDashboard = () => setCurrentScreen("dashboard");
   const showChangePasswordModal = () => setShowPasswordModal(true);
   const hideChangePasswordModal = () => {
@@ -66,7 +70,7 @@ export default function App() {
   const navigateToInsuranceStep3 = () => setCurrentScreen("insuranceStep3");
   const navigateToInsuranceStep4 = () => setCurrentScreen("insuranceStep4");
   const navigateToStatus = () => setCurrentScreen("status");
-  const navigateToSettings = () => setCurrentScreen("settings"); // Add this function
+  const navigateToSettings = () => setCurrentScreen("settings");
 
   // New navigation functions for status screens
   const navigateToStatusOnHold = (application) => {
@@ -97,35 +101,29 @@ export default function App() {
     setCurrentScreen("login");
   };
 
-  // Placeholder functions for settings options - you can implement these later
+  // Updated to actually navigate to account screen
   const navigateToAccount = () => {
-    console.log("Navigate to Account");
-    // setCurrentScreen("account"); // Implement when you create AccountScreen
+    setCurrentScreen("account");
   };
 
   const navigateToNotifications = () => {
-    console.log("Navigate to Notifications");
-    // setCurrentScreen("notifications"); // Implement when you create NotificationsScreen
+    setCurrentScreen("notifications");
   };
 
   const navigateToLanguage = () => {
-    console.log("Navigate to Language");
-    // setCurrentScreen("language"); // Implement when you create LanguageScreen
+    setCurrentScreen("language");
   };
 
   const navigateToTerms = () => {
-    console.log("Navigate to Terms");
-    // setCurrentScreen("terms"); // Implement when you create TermsScreen
+    setCurrentScreen("terms&conditions");
   };
 
   const navigateToPrivacy = () => {
-    console.log("Navigate to Privacy");
-    // setCurrentScreen("privacy"); // Implement when you create PrivacyScreen
+    setCurrentScreen("privacy");
   };
 
   const navigateToAbout = () => {
-    console.log("Navigate to About");
-    // setCurrentScreen("about"); // Implement when you create AboutScreen
+    setCurrentScreen("about");
   };
 
   // Handle form submission
@@ -160,20 +158,13 @@ export default function App() {
             }}
           />
         );
-      case "register":
-        return (
-          <RegisterScreen
-            onNavigateToLogin={navigateToLogin}
-            onRegister={showChangePasswordModal}
-          />
-        );
       case "dashboard":
         return (
           <DashboardScreen
             fullName={fullName}
             onNavigateToInsurance={navigateToInsuranceStep1}
             onNavigateToStatus={navigateToStatus}
-            onNavigateToSettings={navigateToSettings} // Add this prop
+            onNavigateToSettings={navigateToSettings}
           />
         );
       case "insuranceStep1":
@@ -211,8 +202,8 @@ export default function App() {
             onNavigateToOnHold={navigateToStatusOnHold}
             onNavigateToApproved={navigateToStatusApproved}
             onNavigateToDenied={navigateToStatusDenied}
-            onNavigateToDashboard={navigateToDashboard} // Add this prop
-            onNavigateToSettings={navigateToSettings} // Add this prop
+            onNavigateToDashboard={navigateToDashboard}
+            onNavigateToSettings={navigateToSettings}
           />
         );
       case "settings":
@@ -226,10 +217,28 @@ export default function App() {
             onNavigateToPrivacy={navigateToPrivacy}
             onNavigateToAbout={navigateToAbout}
             onLogout={handleLogout}
-            onNavigateToDashboard={navigateToDashboard} // Add this for BottomNav
-            onNavigateToStatus={navigateToStatus} // Add this for BottomNav
+            onNavigateToDashboard={navigateToDashboard}
+            onNavigateToStatus={navigateToStatus}
           />
         );
+      case "account":
+        return <AccountScreen onBack={navigateToSettings} />;
+
+      case "notifications":
+        return <NotificationsScreen onBack={navigateToSettings} />;
+
+      case "language":
+        return <LanguageScreen onBack={navigateToSettings} />;
+
+      case "terms&conditions":
+        return <TermsConditionsScreen onBack={navigateToSettings} />;
+
+      case "privacy":
+        return <PrivacyPolicyScreen onBack={navigateToSettings} />;
+
+      case "about":
+        return <AboutScreen onBack={navigateToSettings} />;
+
       case "statusOnHold":
         return (
           <StatusOnHoldScreen

@@ -15,10 +15,10 @@ import AppName from "../../components/common/AppName";
 import CustomInput from "../../components/common/CustomInput";
 import { login, getUserProfile } from "../../utility/authService"
 import { images } from "../../../assets";
-import styles from "./LoginScreen.styles";
+import styles from "../../styles/auth/LoginScreen.styles";
 import { colors } from "../../styles/theme";
 
-const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
+const LoginScreen = ({ onLogin }) => {
   const [rsbsaId, setRsbsaId] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -63,6 +63,7 @@ const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
           label="Enter your RSBSA ID"
           value={rsbsaId}
           onChangeText={setRsbsaId}
+          keyboardType="numeric"
           theme={{
             colors: {
               primary: colors.primary,
@@ -91,16 +92,11 @@ const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
           }}
         />
 
+        {/* Note */}
+        <Text style={styles.noteText}> Default: lastname@RSBSA_ID </Text>
+
         {/* Login Button */}
         <Button mode="contained" onPress={handleLogin} label="Login" />
-
-        {/* Register Section */}
-        <View style={styles.registerContainer}>
-          <Text style={styles.registerText}>New farmer? </Text>
-          <TouchableOpacity onPress={onNavigateToRegister}>
-            <Text style={styles.registerLink}>Register here</Text>
-          </TouchableOpacity>
-        </View>
       </View>
 
       {/* Contact Support */}

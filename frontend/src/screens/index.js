@@ -1,7 +1,6 @@
 // Auth screens
 export { default as SplashScreen } from "./auth/SplashScreen";
 export { default as LoginScreen } from "./auth/LoginScreen";
-export { default as RegisterScreen } from "./auth/RegisterScreen";
 
 // Dashboard
 export { default as DashboardScreen } from "./dashboard/DashboardScreen";
@@ -20,3 +19,9 @@ export { default as StatusDeniedScreen } from "./status/StatusDeniedScreen";
 
 // Settings
 export { default as SettingsScreen } from "./settings/SettingsScreen";
+export { default as AccountScreen } from "./settings/AccountScreen";
+export { default as NotificationsScreen } from "./settings/NotificationsScreen";
+export { default as LanguageScreen } from "./settings/LanguageScreen";
+export { default as TermsConditionsScreen } from "./settings/TermsConditionsScreen";
+export { default as PrivacyPolicyScreen } from "./settings/PrivacyPolicyScreen";
+export { default as AboutScreen } from "./settings/AboutScreen";

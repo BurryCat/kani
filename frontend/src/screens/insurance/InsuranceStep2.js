@@ -12,7 +12,7 @@ import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { RadioButton, Header, Button } from "../../components";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import styles from "./InsuranceStep2.styles";
+import styles from "../../styles/insurance/InsuranceStep2.styles";
 import { colors } from "../../styles/theme";
 
 const InsuranceStep2 = ({ onBack, onContinue }) => {
