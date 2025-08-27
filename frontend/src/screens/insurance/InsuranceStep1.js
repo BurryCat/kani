@@ -9,11 +9,17 @@ import {
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
-import { RadioButton, Header, Button } from "../../components";
+import { RadioButton, Header, Button, BottomNav } from "../../components";
 import styles from "../../styles/insurance/InsuranceStep1.styles";
 import { colors } from "../../styles/theme";
 
-const InsuranceStep1 = ({ onBack, onContinue }) => {
+const InsuranceStep1 = ({
+  onBack,
+  onContinue,
+  onNavigateToHome,
+  onNavigateToStatus,
+  onNavigateToSettings,
+}) => {
   const [applicationType, setApplicationType] = useState("");
   const [cropType, setCropType] = useState("");
   const [financingType, setFinancingType] = useState("Self-Financed");
@@ -112,28 +118,12 @@ const InsuranceStep1 = ({ onBack, onContinue }) => {
       </ScrollView>
 
       {/* Bottom Navigation */}
-      <View style={styles.bottomNav}>
-        <TouchableOpacity>
-          <View style={styles.navItem}>
-            <Ionicons name="home-outline" size={24} color="#999" />
-            <Text style={styles.navText}>Home</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity>
-          <View style={styles.menuButton}>
-            <Ionicons name="apps" size={24} color="white" />
-            <Text style={styles.menuText}>Menu</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity>
-          <View style={styles.navItem}>
-            <Ionicons name="person-outline" size={24} color="#999" />
-            <Text style={styles.navText}>Account</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
+      <BottomNav
+        activeTab="insuranceStep1"
+        onNavigateToHome={onNavigateToHome}
+        onNavigateToApplications={onNavigateToStatus}
+        onNavigateToSettings={onNavigateToSettings} // Now properly passed
+      />
     </SafeAreaView>
   );
 };
