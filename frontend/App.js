@@ -150,7 +150,6 @@ export default function App() {
       case "login":
         return (
           <LoginScreen
-            onNavigateToRegister={navigateToRegister}
             onLogin={async () => {
               const user = await getUserProfile();
               setFullName(user.full_name || "User");

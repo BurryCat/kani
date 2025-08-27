@@ -27,11 +27,11 @@ const LoginScreen = ({ onLogin }) => {
     // Add your login logic here
     try {
       console.log("Login attempt:", { rsbsaId, password });
-
       // Call login function with rsbsaId as username
       await login(rsbsaId, password);
       const user = await getUserProfile();
       Alert.alert("Login successful", `Welcome, ${user.full_name}!`); // Use full_name from serializer
+      
       // Navigate to Home screen
       onLogin(); 
     } catch (error) {
