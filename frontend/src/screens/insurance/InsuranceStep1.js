@@ -13,7 +13,13 @@ import { RadioButton, Header, Button, BottomNav } from "../../components";
 import styles from "../../styles/insurance/InsuranceStep1.styles";
 import { colors } from "../../styles/theme";
 
-const InsuranceStep1 = ({ onBack, onContinue }) => {
+const InsuranceStep1 = ({
+  onBack,
+  onContinue,
+  onNavigateToHome,
+  onNavigateToStatus,
+  onNavigateToSettings,
+}) => {
   const [applicationType, setApplicationType] = useState("");
   const [cropType, setCropType] = useState("");
   const [financingType, setFinancingType] = useState("Self-Financed");
@@ -114,7 +120,7 @@ const InsuranceStep1 = ({ onBack, onContinue }) => {
       {/* Bottom Navigation */}
       <BottomNav
         activeTab="insuranceStep1"
-        onNavigateToHome={navigateToDashboard}
+        onNavigateToHome={onNavigateToHome}
         onNavigateToApplications={onNavigateToStatus}
         onNavigateToSettings={onNavigateToSettings} // Now properly passed
       />
