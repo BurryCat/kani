@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Box, Typography, TextField, Button, Paper } from "@mui/material";
-import LoginIcon from '@mui/icons-material/Login';
+import LoginIcon from "@mui/icons-material/Login";
 import { useTheme } from "@mui/material/styles";
+import PCICLogo from "../assets/PCICLogo.png"; // ✅ Import logo here
 
 export default function LoginPage({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -20,7 +21,7 @@ export default function LoginPage({ onLogin }) {
         padding: 0,
         position: "fixed",
         top: 0,
-        left: 0
+        left: 0,
       }}
     >
       {/* Left side - Logo and Company Info */}
@@ -32,21 +33,22 @@ export default function LoginPage({ onLogin }) {
           justifyContent: "center",
           alignItems: "center",
           px: 4,
-          position: "relative"
+          position: "relative",
         }}
       >
         {/* Centered Logo */}
         <Box
           component="img"
-          src="/src/assets/PCICLogo.png"
+          src={PCICLogo} // ✅ Use imported image
           alt="PCIC Logo"
           sx={{
-            width: { xs: 500, sm: 600, md: 600 },   // resized
-            height: { xs: 500, sm: 600, md: 600 },  // resized
+            width: { xs: 200, sm: 300, md: 400 }, // ✅ better scaling
+            height: "auto",
             objectFit: "contain",
-            mb: 3
+            mb: 3,
           }}
         />
+
         {/* Bottom-aligned Text */}
         <Typography
           variant="h6"
@@ -54,10 +56,10 @@ export default function LoginPage({ onLogin }) {
           sx={{
             fontWeight: "normal",
             position: "absolute",
-            bottom: 32, // adjust as needed
+            bottom: 32,
             left: 0,
             right: 0,
-            textAlign: "center"
+            textAlign: "center",
           }}
         >
           Philippine Crop Insurance Corporation
@@ -71,7 +73,7 @@ export default function LoginPage({ onLogin }) {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          px: 4
+          px: 4,
         }}
       >
         <Paper
@@ -81,7 +83,7 @@ export default function LoginPage({ onLogin }) {
             width: "100%",
             maxWidth: 600,
             display: "flex",
-            flexDirection: "column"
+            flexDirection: "column",
           }}
         >
           <Typography
@@ -91,7 +93,7 @@ export default function LoginPage({ onLogin }) {
             color="primary.main"
             sx={{
               fontWeight: "900",
-              mb: 2
+              mb: 2,
             }}
           >
             LOGIN
@@ -106,15 +108,10 @@ export default function LoginPage({ onLogin }) {
             >
               Welcome back!{" "}
             </Typography>
-            <Typography
-              variant="body3"
-              color="text.secondary"
-              component="span"
-            >
+            <Typography variant="body3" color="text.secondary" component="span">
               Please login to your account.
             </Typography>
           </Box>
-
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
             <TextField
@@ -126,7 +123,9 @@ export default function LoginPage({ onLogin }) {
               InputProps={{
                 startAdornment: (
                   <Box sx={{ mr: 1, display: "flex", alignItems: "center" }}>
-                    <span role="img" aria-label="user">👤</span>
+                    <span role="img" aria-label="user">
+                      👤
+                    </span>
                   </Box>
                 ),
               }}
@@ -142,11 +141,14 @@ export default function LoginPage({ onLogin }) {
               InputProps={{
                 startAdornment: (
                   <Box sx={{ mr: 1, display: "flex", alignItems: "center" }}>
-                    <span role="img" aria-label="lock">🔒</span>
+                    <span role="img" aria-label="lock">
+                      🔒
+                    </span>
                   </Box>
                 ),
               }}
             />
+
             <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
               <Button
                 variant="contained"
@@ -157,7 +159,7 @@ export default function LoginPage({ onLogin }) {
                   py: 1.5,
                   maxWidth: 150,
                   maxHeight: 50,
-                  fontSize: '0.8rem'
+                  fontSize: "0.8rem",
                 }}
               >
                 Login Now
