@@ -6,7 +6,6 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
   SplashScreen,
   LoginScreen,
-  RegisterScreen,
   DashboardScreen,
   InsuranceStep1,
   InsuranceStep2,
@@ -28,7 +27,6 @@ export default function App() {
   const [selectedApplication, setSelectedApplication] = useState(null);
 
   const navigateToLogin = () => setCurrentScreen("login");
-  const navigateToRegister = () => setCurrentScreen("register");
   const navigateToDashboard = () => setCurrentScreen("dashboard");
   const showChangePasswordModal = () => setShowPasswordModal(true);
   const hideChangePasswordModal = () => {
@@ -118,19 +116,7 @@ export default function App() {
       case "splash":
         return <SplashScreen onFinish={navigateToLogin} />;
       case "login":
-        return (
-          <LoginScreen
-            onNavigateToRegister={navigateToRegister}
-            onLogin={navigateToDashboard}
-          />
-        );
-      case "register":
-        return (
-          <RegisterScreen
-            onNavigateToLogin={navigateToLogin}
-            onRegister={showChangePasswordModal}
-          />
-        );
+        return <LoginScreen onLogin={navigateToDashboard} />;
       case "dashboard":
         return (
           <DashboardScreen

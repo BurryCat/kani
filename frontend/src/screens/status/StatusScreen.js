@@ -13,7 +13,7 @@ import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Header, Button, BottomNav } from "../../components";
-import styles from "./StatusScreen.styles";
+import styles from "../../styles/status/StatusScreen.styles";
 import { colors } from "../../styles/theme";
 
 const StatusScreen = ({

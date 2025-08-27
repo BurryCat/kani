@@ -10,7 +10,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { Header, Button } from "../../components";
-import styles from "./StatusOnHoldScreen.styles";
+import styles from "../../styles/status/StatusOnHoldScreen.styles";
 import { colors } from "../../styles/theme";
 
 const StatusOnHoldScreen = ({ onBack, application }) => {
