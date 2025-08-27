@@ -16,7 +16,7 @@ import { colors } from "../../styles/theme";
 const InsuranceStep1 = ({
   onBack,
   onContinue,
-  onNavigateToHome,
+  onNavigatetoDashboard,
   onNavigateToStatus,
   onNavigateToSettings,
 }) => {
@@ -120,7 +120,7 @@ const InsuranceStep1 = ({
       {/* Bottom Navigation */}
       <BottomNav
         activeTab="insuranceStep1"
-        onNavigateToHome={onNavigateToHome}
+        onNavigateToHome={onNavigatetoDashboard}
         onNavigateToApplications={onNavigateToStatus}
         onNavigateToSettings={onNavigateToSettings} // Now properly passed
       />
