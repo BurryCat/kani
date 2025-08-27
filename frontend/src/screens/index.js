@@ -1,7 +1,6 @@
 // Auth screens
 export { default as SplashScreen } from "./auth/SplashScreen";
 export { default as LoginScreen } from "./auth/LoginScreen";
-export { default as RegisterScreen } from "./auth/RegisterScreen";
 
 // Dashboard
 export { default as DashboardScreen } from "./dashboard/DashboardScreen";

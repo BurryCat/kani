@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { colors } from "../theme";
 
 export default StyleSheet.create({
   container: {
@@ -21,13 +22,25 @@ export default StyleSheet.create({
     justifyContent: "flex-start",
     marginTop: -40,
   },
-  input: {
-    marginBottom: 16,
-    backgroundColor: "white",
+  noteText: {
+    fontSize: 12,
+    color: colors.textSecondary, // or whatever secondary text color you use
+    marginBottom: 20,
+    fontStyle: "italic",
+    textAlign: "center",
   },
-  inputContent: {
-    fontSize: 16,
-    color: "#000000",
+  loginButton: {
+    marginTop: 20,
+    backgroundColor: "#019039",
+    borderRadius: 8,
+  },
+  loginButtonContent: {
+    paddingVertical: 12,
+  },
+  loginButtonText: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#ffffff",
   },
   registerContainer: {
     flexDirection: "row",
@@ -53,5 +66,10 @@ export default StyleSheet.create({
     fontSize: 14,
     color: "#666",
     marginBottom: 4,
+  },
+  phoneNumber: {
+    fontSize: 16,
+    color: "#4CAF50",
+    fontWeight: "bold",
   },
 });

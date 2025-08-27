@@ -11,7 +11,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { BottomNav } from "../../components";
-import styles from "./SettingsScreen.styles";
+import styles from "../../styles/settings/SettingsScreen.styles";
 import { colors } from "../../styles/theme";
 
 const SettingsScreen = ({

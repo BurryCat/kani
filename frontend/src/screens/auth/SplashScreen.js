@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { View, Text, Image } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import styles from "./SplashScreen.styles";
+import styles from "../../styles/auth/SplashScreen.styles";
 import { colors } from "../../styles/theme";
 
 const SplashScreen = ({ onFinish }) => {

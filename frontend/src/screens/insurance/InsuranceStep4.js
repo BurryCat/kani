@@ -11,7 +11,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { Header, Button, SignatureModal, SuccessModal } from "../../components";
-import styles from "./InsuranceStep4.styles";
+import styles from "../../styles/insurance/InsuranceStep4.styles";
 import { colors } from "../../styles/theme";
 
 const InsuranceStep4 = ({ onBack, onSubmit }) => {

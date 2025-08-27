@@ -10,7 +10,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { RadioButton, Header, Button } from "../../components";
-import styles from "./InsuranceStep1.styles";
+import styles from "../../styles/insurance/InsuranceStep1.styles";
 import { colors } from "../../styles/theme";
 
 const InsuranceStep1 = ({ onBack, onContinue }) => {
