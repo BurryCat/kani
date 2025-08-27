@@ -4,7 +4,7 @@ import IU_Overview from './IU_Overview.jsx';
 
 const OverviewContainer = () => {
   // Option 3: Temporary hardcoded for testing (replace this later)
-  const userRole = 'iu'; // Change this to 'ip' to test IP overview
+  const userRole = 'ip'; // Change this to 'ip' to test IP overview
   
   // When you're ready to implement real auth, replace above with:
   // const { user } = useAuth();
