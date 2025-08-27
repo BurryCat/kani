@@ -10,11 +10,10 @@ import {
 } from "react-native";
 import { TextInput } from "react-native-paper";
 import { StatusBar } from "expo-status-bar";
-import Button from "../components/Button";
-import AppName from "../components/AppName";
-import CustomInput from "../components/CustomInput";
-import { login, getUserProfile } from "../utility/authService"; // Correct import
-import { Button, AppName, CustomInput } from "../../components";
+import Button from "../../components/common/Button";
+import AppName from "../../components/common/AppName";
+import CustomInput from "../../components/common/CustomInput";
+import { login, getUserProfile } from "../../utility/authService"
 import { images } from "../../../assets";
 import styles from "./LoginScreen.styles";
 import { colors } from "../../styles/theme";
@@ -34,7 +33,7 @@ const LoginScreen = ({ onNavigateToRegister, onLogin }) => {
       const user = await getUserProfile();
       Alert.alert("Login successful", `Welcome, ${user.full_name}!`); // Use full_name from serializer
       // Navigate to Home screen
-      onLogin(); // Adjust based on your navigation structure
+      onLogin(); 
     } catch (error) {
       console.log("Login error:", error);
       const errorMessage = error.message || "Login failed. Please try again.";
