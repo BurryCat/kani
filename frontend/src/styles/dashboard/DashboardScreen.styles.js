@@ -31,7 +31,7 @@ export default StyleSheet.create({
     marginBottom: spacing.xs,
     alignSelf: "flex-start",
     marginTop: spacing.xl,
-    marginLeft: spacing.lg,
+    marginLeft: spacing.lg
   },
   questionText: {
     fontSize: typography.sizes.xl,

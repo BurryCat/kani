@@ -1,6 +1,6 @@
 // apiService.js
 import axios from 'axios';
-import { API_URL } from './config';
+import { API_URL } from '../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const api = axios.create({

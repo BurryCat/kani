@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Provider as PaperProvider } from "react-native-paper";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getUserProfile, logout } from "./src/utility/authService";
 
 // Import all screens from one place
 import {
@@ -31,6 +33,30 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState("splash");
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(null);
+  const [fullName, setFullName] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadUserData = async () => {
+      const storedToken = await AsyncStorage.getItem("accessToken");
+      if (storedToken) {
+        try {
+          const user = await getUserProfile();
+          setFullName(user.full_name || "User");
+          setCurrentScreen("dashboard");
+        } catch (error) {
+          console.log("Error fetching user profile:", error);
+          await logout();
+          setCurrentScreen("login");
+        }
+      } else {
+        setCurrentScreen("login");
+      }
+      setLoading(false);
+      setCurrentScreen(storedToken ? "dashboard" : "login");
+    };
+    loadUserData();
+  }, []);
 
   const navigateToLogin = () => setCurrentScreen("login");
   const navigateToDashboard = () => setCurrentScreen("dashboard");
@@ -112,14 +138,30 @@ export default function App() {
   };
 
   const renderScreen = () => {
+    const isAuthenticated = !!AsyncStorage.getItem("accessToken");
+
+    if (loading) {
+      return <SplashScreen onFinish={navigateToLogin} />;
+    }
+    
     switch (currentScreen) {
       case "splash":
         return <SplashScreen onFinish={navigateToLogin} />;
       case "login":
-        return <LoginScreen onLogin={navigateToDashboard} />;
+        return (
+          <LoginScreen
+            onNavigateToRegister={navigateToRegister}
+            onLogin={async () => {
+              const user = await getUserProfile();
+              setFullName(user.full_name || "User");
+              navigateToDashboard();
+            }}
+          />
+        );
       case "dashboard":
         return (
           <DashboardScreen
+            fullName={fullName}
             onNavigateToInsurance={navigateToInsuranceStep1}
             onNavigateToStatus={navigateToStatus}
             onNavigateToSettings={navigateToSettings}
