@@ -113,8 +113,8 @@ const InsuranceStep1 = ({ onBack, onContinue }) => {
 
       {/* Bottom Navigation */}
       <BottomNav
-        activeTab="home"
-        onNavigateToHome={() => {}}
+        activeTab="insuranceStep1"
+        onNavigateToHome={navigateToDashboard}
         onNavigateToApplications={onNavigateToStatus}
         onNavigateToSettings={onNavigateToSettings} // Now properly passed
       />
