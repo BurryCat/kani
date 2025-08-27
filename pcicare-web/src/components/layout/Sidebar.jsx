@@ -3,15 +3,19 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import PeopleIcon from '@mui/icons-material/People';
 import DescriptionIcon from '@mui/icons-material/Description';
 import HelpIcon from '@mui/icons-material/Help';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const menu = [
-  { key: 'overview', label: 'Overview', icon: <DashboardIcon /> },
-  { key: 'farmers', label: 'List of Farmers', icon: <PeopleIcon /> },
-  { key: 'applications', label: 'Applications', icon: <DescriptionIcon /> },
-  { key: 'help', label: 'Help', icon: <HelpIcon /> },
+  { key: 'overview', label: 'Overview', icon: <DashboardIcon />, path: '/overview' },
+  { key: 'farmers', label: 'List of Farmers', icon: <PeopleIcon />, path: '/farmers' },
+  { key: 'applications', label: 'Applications', icon: <DescriptionIcon />, path: '/applications' },
+  { key: 'help', label: 'Help', icon: <HelpIcon />, path: '/help' },
 ];
 
-export default function Sidebar({ selectedItem, onItemSelect, open, onClose }) {
+export default function Sidebar({ open, onClose }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   return (
     <Box
       sx={{
@@ -29,26 +33,33 @@ export default function Sidebar({ selectedItem, onItemSelect, open, onClose }) {
       }}
     >
       <List>
-        {menu.map((item) => (
-          <ListItemButton
-            key={item.key}
-            selected={selectedItem === item.key}
-            onClick={() => onItemSelect(item.key)}
-            sx={{
-              mb: 1,
-              borderRadius: 2,
-              mx: 1,
-              background: selectedItem === item.key ? '#e8f5e9' : 'transparent',
-              color: selectedItem === item.key ? '#285430' : '#222',
-              '&:hover': { background: '#e8f5e9' }
-            }}
-          >
-            <ListItemIcon sx={{ color: selectedItem === item.key ? '#285430' : '#888' }}>
-              {item.icon}
-            </ListItemIcon>
-            <ListItemText primary={item.label} />
-          </ListItemButton>
-        ))}
+        {menu.map((item) => {
+          const isActive = location.pathname === item.path; // check current route
+
+          return (
+            <ListItemButton
+              key={item.key}
+              selected={isActive}
+              onClick={() => {
+                navigate(item.path);
+                if (onClose) onClose(); // close drawer on mobile
+              }}
+              sx={{
+                mb: 1,
+                borderRadius: 2,
+                mx: 1,
+                background: isActive ? '#e8f5e9' : 'transparent',
+                color: isActive ? '#285430' : '#222',
+                '&:hover': { background: '#e8f5e9' }
+              }}
+            >
+              <ListItemIcon sx={{ color: isActive ? '#285430' : '#888' }}>
+                {item.icon}
+              </ListItemIcon>
+              <ListItemText primary={item.label} />
+            </ListItemButton>
+          );
+        })}
       </List>
     </Box>
   );
