@@ -2,12 +2,24 @@ import { useState } from "react";
 import { Box, Typography, TextField, Button, Paper } from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
 import { useTheme } from "@mui/material/styles";
+import { useNavigate } from "react-router-dom"; // ✅ import navigate hook
 import PCICLogo from "../assets/PCICLogo.png"; // ✅ Import logo here
 
-export default function LoginPage({ onLogin }) {
+export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const theme = useTheme();
+  const navigate = useNavigate(); // ✅ initialize navigation
+
+  // ✅ handle login function
+  const handleLogin = () => {
+    if (email && password) {
+      // later: call Django backend to validate
+      navigate("/overview"); // ✅ redirect to dashboard page
+    } else {
+      alert("Please enter email and password");
+    }
+  };
 
   return (
     <Box
@@ -39,10 +51,10 @@ export default function LoginPage({ onLogin }) {
         {/* Centered Logo */}
         <Box
           component="img"
-          src={PCICLogo} // ✅ Use imported image
+          src={PCICLogo}
           alt="PCIC Logo"
           sx={{
-            width: { xs: 200, sm: 300, md: 400 }, // ✅ better scaling
+            width: { xs: 200, sm: 300, md: 400 },
             height: "auto",
             objectFit: "contain",
             mb: 3,
@@ -153,7 +165,7 @@ export default function LoginPage({ onLogin }) {
               <Button
                 variant="contained"
                 color="primary"
-                onClick={onLogin}
+                onClick={handleLogin} // ✅ updated to use local function
                 sx={{
                   mt: 2,
                   py: 1.5,
